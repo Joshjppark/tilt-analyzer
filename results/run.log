@@ -1,0 +1,21 @@
+41192 players, 3883771 games, 3677811 analysed outcomes
+eda+models: 44s
+  null (window=None) B=500: 236s
+  null (window=20) B=200: 115s
+  M0 parametric null B=200: 58s
+gap analysis: 244s
+  null (window=None) B=100: 41s
+  null (window=None) B=100: 39s
+  null (window=None) B=100: 38s
+  null (window=None) B=100: 37s
+  null (window=None) B=100: 38s
+  null (window=None) B=100: 35s
+  null (window=None) B=100: 38s
+  null (window=None) B=100: 45s
+subgroups: 314s
+  power delta=0.0: {'delta': 0.0, 'mean_est': 0.010883770850335792, 'bias_corrected_mean': -0.0001864948458414565, 'power': 0.1}
+  power delta=0.0025: {'delta': 0.0025, 'mean_est': 0.008518365606566308, 'bias_corrected_mean': -0.0025519000896109412, 'power': 1.0}
+  power delta=0.005: {'delta': 0.005, 'mean_est': 0.006056871272259678, 'bias_corrected_mean': -0.005013394423917571, 'power': 1.0}
+  power delta=0.01: {'delta': 0.01, 'mean_est': 0.000919384868590553, 'bias_corrected_mean': -0.010150880827586696, 'power': 1.0}
+  power delta=0.02: {'delta': 0.02, 'mean_est': -0.008747136795691356, 'bias_corrected_mean': -0.019817402491868606, 'power': 1.0}
+power: 33s

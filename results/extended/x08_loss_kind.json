@@ -1,0 +1,104 @@
+{
+  "sev_stomp": {
+    "observed": -0.008492066183856922,
+    "null_mean": 0.010500210604305567,
+    "null_sd": 0.0007837352513458578,
+    "bias_corrected": -0.01899227678816249,
+    "z": -24.233026083168113,
+    "p_perm": 0.004975124378109453
+  },
+  "sev_mid": {
+    "observed": -0.006842347486044657,
+    "null_mean": 0.010475111407543557,
+    "null_sd": 0.0008586783936703039,
+    "bias_corrected": -0.017317458893588215,
+    "z": -20.16757265728685,
+    "p_perm": 0.004975124378109453
+  },
+  "sev_close": {
+    "observed": -0.0032933217175111556,
+    "null_mean": 0.01047502492036852,
+    "null_sd": 0.0008846843390896212,
+    "bias_corrected": -0.013768346637879677,
+    "z": -15.56300482502935,
+    "p_perm": 0.004975124378109453
+  },
+  "sev_stomp_minus_close": {
+    "observed": -0.005198744466345767,
+    "null_mean": 2.518568393704552e-05,
+    "null_sd": 0.0010376021135328204,
+    "bias_corrected": -0.005223930150282812,
+    "z": -5.034617877267435,
+    "p_perm": 0.004975124378109453
+  },
+  "len_short": {
+    "observed": -0.006200830300687618,
+    "null_mean": 0.010802117726183376,
+    "null_sd": 0.0008450036566377686,
+    "bias_corrected": -0.017002948026870995,
+    "z": -20.121744909986496,
+    "p_perm": 0.004975124378109453
+  },
+  "len_mid": {
+    "observed": -0.005746561731297086,
+    "null_mean": 0.010447227369178986,
+    "null_sd": 0.0008872944804354428,
+    "bias_corrected": -0.016193789100476072,
+    "z": -18.25074928058711,
+    "p_perm": 0.004975124378109453
+  },
+  "len_long": {
+    "observed": -0.00667553254136892,
+    "null_mean": 0.010196076565134002,
+    "null_sd": 0.0008464422616640078,
+    "bias_corrected": -0.01687160910650292,
+    "z": -19.93238035319182,
+    "p_perm": 0.004975124378109453
+  },
+  "len_short_minus_long": {
+    "observed": 0.00047470224068130173,
+    "null_mean": 0.0006060411610493724,
+    "null_sd": 0.0010880580222907407,
+    "bias_corrected": -0.00013133892036807065,
+    "z": -0.12070948210239425,
+    "p_perm": 0.9552238805970149
+  },
+  "blame_low_kda": {
+    "observed": -0.0013204670042884692,
+    "null_mean": 0.011747671007848579,
+    "null_sd": 0.0006250445560429685,
+    "bias_corrected": -0.013068138012137048,
+    "z": -20.907530328507786,
+    "p_perm": 0.004975124378109453
+  },
+  "blame_high_kda": {
+    "observed": 0.004543957801548193,
+    "null_mean": 0.011737302807149953,
+    "null_sd": 0.000721842889884576,
+    "bias_corrected": -0.00719334500560176,
+    "z": -9.965250203894076,
+    "p_perm": 0.004975124378109453
+  },
+  "blame_low_minus_high": {
+    "observed": -0.005864424805836662,
+    "null_mean": 1.0368200698624708e-05,
+    "null_sd": 0.0007484739831617336,
+    "bias_corrected": -0.005874793006535287,
+    "z": -7.849027673238223,
+    "p_perm": 0.004975124378109453
+  },
+  "cuts": {
+    "gdiff_cuts": [
+      -5.347094535827637,
+      -3.3329410552978516
+    ],
+    "glen_cuts": [
+      -1.002453088760376,
+      1.0217337608337402
+    ],
+    "kda_cut": [
+      -0.6147112250328064
+    ]
+  },
+  "note": "Categories describe the PREVIOUS game, reference = previous game won. Severity: terciles of own-minus-opponent team gold among losses (stomp = most behind). Length: terciles of total match gold among losses (short = quick loss). Blame: own role-normalized KDA in the loss below/above the median. Only previous games from complete 5v5 matches get severity/length (others in an 'unknown' category)."
+}

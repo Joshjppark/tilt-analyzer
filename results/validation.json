@@ -1,0 +1,36 @@
+{
+  "n_players": 41192,
+  "n_games": 3883771,
+  "games_per_player": {
+    "count": 41192.0,
+    "mean": 94.3,
+    "std": 86.0,
+    "min": 20.0,
+    "25%": 39.0,
+    "50%": 67.0,
+    "75%": 114.0,
+    "max": 1145.0
+  },
+  "overall_win_rate": 0.5078713446287126,
+  "frac_with_timestamp": 0.7052751050461008,
+  "matches_with_all_10_players": 220536,
+  "frac_full_matches_5v5_outcome": 1.0,
+  "frac_team_outcome_consistent": 1.0,
+  "frac_time_increasing_with_idx": 1.0,
+  "win_rate_by_side": {
+    "BLUE": 0.5104,
+    "RED": 0.5054
+  },
+  "role_share": {
+    "JUNGLE": 0.2015,
+    "MIDDLE": 0.2006,
+    "TOP": 0.2001,
+    "DUO_CARRY": 0.2,
+    "DUO_SUPPORT": 0.1977
+  },
+  "kda_z_mean_sd": [
+    0.0032914425246417522,
+    1.002213478088379
+  ],
+  "corr_win_kda": 0.5333025801401314
+}

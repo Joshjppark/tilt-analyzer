@@ -1,0 +1,303 @@
+\documentclass{article}
+
+% \usepackage{neurips_2025}
+\PassOptionsToPackage{numbers,round}{natbib}
+\usepackage[preprint]{neurips_2025}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{amsmath}
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\graphicspath{{figures/}}
+\hypersetup{hidelinks}
+
+\title{ECE 225A Final Project: Tilt in League of Legends}
+\author{
+  Joshua Park\\
+  Department of Electrical\\ and Computer Engineering \\
+  UC San Diego\\
+  \texttt{jjp003@ucsd.edu} \\
+  % second author, if any:
+  % \And
+  % Name\\
+  % Department\\
+  % UC San Diego\\
+  % \texttt{email@ucsd.edu} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Research Problem}
+
+Players of online games often say they are ``tilted'' after a frustrating loss: they play worse, lose again, and
+end up on a losing streak. We test whether this shows up in data. Using the DraftRec dataset~\cite{lee2022draftrec}
+of high-ranked League of Legends players, we ask whether losing a game, or several in a row, changes a player's
+chance of winning the next game and their in-game performance (KDA), or whether losing streaks are just what
+independent games would produce given each player's skill. We compare an independent Bernoulli model against
+history-dependent models (Markov chains and a fixed-effects regression), using maximum likelihood estimation,
+hypothesis tests, and Monte Carlo simulation.
+
+\subsection{Problem Significance}
+
+If games are independent given skill, a losing streak says nothing beyond how good the player is, and taking a
+break after a loss does not help. If losses carry over, players and matchmaking systems could act on it. The
+question is also a good test of statistical method, because streak data has two well-known traps that push naive
+estimates in opposite directions, which we describe in Section 3.2.
+
+\subsection{Related Works}
+
+Gilovich et al.~\cite{gilovich1985hot} concluded that the ``hot hand'' in basketball is an illusion, because
+players' hit rates after streaks of hits were no higher than after streaks of misses. Miller and
+Sanjurjo~\cite{miller2018surprised} later showed that this comparison is biased: in a finite sequence, a streak of
+one outcome leaves relatively more of the other outcome in the rest of the sequence, so even a fair coin appears
+to ``bounce back.'' Correcting for this reversed the original conclusion. The same problem is known in
+econometrics as the Nickell bias~\cite{nickell1981biases}. We apply these ideas to a much larger dataset than
+sports studies usually have.
+
+\section{Data}
+
+DraftRec stores each player's ranked solo-queue history (Diamond 2 and above, June to September 2021) as a
+$62{,}466 \times 1{,}145 \times 57$ array of players, game slots and features, plus match files with start
+timestamps. The array is 16.3 GB, but each player's real games fill only the first few slots and the rest is zero
+padding. Using HTTP range requests, we downloaded only the real rows, about 0.9 GB. Each game has the outcome,
+champion, role, team side, and 43 in-game statistics that the dataset authors already standardized. Since roles
+differ a lot (supports die less and kill less), we normalize KDA within each role.
+
+We checked the decoding before modeling: every complete match has exactly five winners and five losers,
+teammates always share an outcome, and timestamps increase with the history index, so each history is in
+chronological order. We kept the 41,192 players with at least 20 games (3.9 million games, 95\% of all games).
+Each player's first five games are used only as history, leaving 3,677,811 outcomes. The overall win rate is
+50.8\%.
+
+\section{Methods}
+
+\subsection{Models}
+
+Let $Y_{it}\in\{0,1\}$ be the outcome of game $t$ for player $i$, and let $L_{it}$ be the number of losses in a row
+right before game $t$. Our null model is the \emph{independent Bernoulli model} (M0), where each player has their
+own win probability and games are independent,
+\begin{equation}
+  Y_{it} \sim \mathrm{Bernoulli}(p_i), \qquad \hat p_i = \frac{\text{wins}_i}{n_i}.
+\end{equation}
+The \emph{Markov(k)} model lets the win probability depend on the last $k$ outcomes, with a separate transition
+table for each player. We compare it with M0 using the likelihood-ratio statistic summed over players,
+$\Lambda_k = 2\sum_i \big[\ell_i^{(k)} - \ell_i^{(0)}\big]$, which classical theory says is $\chi^2$ with $2^k-1$
+degrees of freedom per player. Finally, to estimate one effect shared by all players, we fit a fixed-effects
+linear probability model,
+\begin{equation}
+  Y_{it} = \alpha_i + \beta\,\mathbf{1}[L_{it}\ge 1] + \varepsilon_{it},
+\end{equation}
+where the player intercept $\alpha_i$ absorbs skill, so each player is compared only to themselves. $\beta$ is the
+next-game win probability after a loss minus after a win. We also fit a version with one indicator per streak
+length ($1, 2, 3, 4, 5{+}$), and the same model with role-normalized KDA as the outcome.
+
+\subsection{Two Opposite Biases}
+
+\paragraph{Skill differences.} Player win rates have a standard deviation of 7.5 percentage points (pp), compared
+with 6.7 pp expected from binomial noise alone, so skill really differs between players. Weaker players have more
+losing streaks \emph{and} lose more next games, so pooling all players makes losses look harmful even if every
+game is independent. The player intercepts in Eq. 2 remove this bias.
+
+\paragraph{Finite-sequence bias.} The intercepts create a bias in the other direction. Suppose a player has $w$
+wins in $n$ games and every order is equally likely. If game $t-1$ was a loss, all $w$ wins are among the other
+$n-1$ games, so
+\begin{equation}
+  P(Y_t=1 \mid Y_{t-1}=0) - P(Y_t=1 \mid Y_{t-1}=1) = \frac{w}{n-1} - \frac{w-1}{n-1} = \frac{1}{n-1}.
+\end{equation}
+Even with no dependence, a player looks more likely to win after a loss. With about 94 games per player this is
+roughly $+1.1$ pp, the same size as the effect we are looking for.
+
+\subsection{Monte Carlo Permutation Test}
+
+To handle both biases, we compare every statistic to its value on data with no time dependence. For each player,
+we shuffle the order of their games, which keeps their win count and KDA values but destroys any connection between
+consecutive games, and recompute the statistic (Algorithm 1). The shuffled data comes from M0 with exactly the
+real players, win counts and history lengths, so the mean of the shuffled statistics measures the bias. We report
+the \emph{bias-corrected} estimate (observed minus shuffled mean) and a permutation $p$-value. With $B=500$
+shuffles, the smallest possible $p$-value is $1/501 \approx 0.002$, so we also report $z$-scores against the
+shuffled distribution.
+
+\begin{algorithm}[t]
+  \caption{Permutation test for a statistic $T$}
+  \begin{algorithmic}[1]
+    \State Compute $T_{\text{obs}}$ on the real data (e.g., $\hat\beta$ from Eq. 2)
+    \For{$b = 1, \dots, B$}
+      \State Shuffle the order of each player's games and recompute $L_{it}$
+      \State Compute $T^{(b)}$ on the shuffled data
+    \EndFor
+    \State Bias-corrected estimate: $T_{\text{obs}} - \frac{1}{B}\sum_b T^{(b)}$
+    \State $p$-value: $\big(1 + \#\{b : T^{(b)} \le T_{\text{obs}}\}\big)/(B+1)$
+  \end{algorithmic}
+\end{algorithm}
+
+\section{Results}
+
+\subsection{Win Probability after a Loss}
+
+The raw next-game win rate after $0, 1, 2, 3, 4, 5{+}$ losses in a row is 51.3, 50.4, 49.9, 49.5, 49.6, and
+48.9\%. This looks like tilt, but most of it is skill differences between players. Figure 1 compares each player
+only to their own win rate. Measured against zero, the observed curve \emph{rises} with streak length, as if losing
+made players more likely to win. But the shuffled data (gray) rises even faster because of the finite-sequence
+bias, and the observed curve sits below it at every streak length.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{cond_win_by_streak.png}
+  \caption{Next-game win rate minus the player's own win rate, by the number of losses in a row before the game.
+  The gray band is the 95\% range of 500 within-player shuffles.}
+  \label{fig:condwin}
+\end{figure}
+
+Table 1 gives the fixed-effects estimates. The raw coefficient on ``after any loss'' is $+0.10$ pp, but the
+shuffled mean is $+1.11$ pp, so the bias-corrected effect is $-1.01$ pp ($z = -19.2$, $p = 0.002$). Without the
+correction, the regression would say that losing streaks \emph{help}. Most of the effect comes from the last game:
+the corrected estimate only grows from $-0.72$ pp after one loss to $-1.88$ pp after five or more. Performance
+drops too: role-normalized KDA is 0.023 standard deviations (SD) lower after a loss ($z=-21.6$).
+
+\begin{table}[t]
+  \caption{Fixed-effects change in next-game win probability (pp) after a loss vs. after a win, with the mean of
+  500 within-player shuffles and the bias-corrected estimate.}
+  \label{tab:fe}
+  \centering
+  \begin{tabular}{lrrrr}
+    \toprule
+    Losses before the game & Raw estimate & Shuffled mean & Bias-corrected & $z$ \\
+    \midrule
+    Any & $+0.10$ & $+1.11$ & $\mathbf{-1.01}$ & $-19.2$ \\
+    1   & $-0.15$ & $+0.57$ & $-0.72$ & $-11.0$ \\
+    2   & $-0.01$ & $+1.14$ & $-1.15$ & $-13.5$ \\
+    3   & $+0.24$ & $+1.69$ & $-1.45$ & $-13.0$ \\
+    4   & $+0.97$ & $+2.25$ & $-1.28$ & $-8.4$  \\
+    5+  & $+1.50$ & $+3.38$ & $-1.88$ & $-11.9$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.7\linewidth]{loss_effect_by_gap_fine.png}
+  \caption{Bias-corrected change in next-game win probability after a loss, by the time between the two games'
+  start times ($\pm1.96$ SD of the shuffled estimates).}
+  \label{fig:gap}
+\end{figure}
+
+\subsection{Markov Chains vs. the Bernoulli Model}
+
+The per-player Markov tests from our proposal give a very different answer (Table 2). Against the $\chi^2$
+distribution, every order rejects M0, with $p = 1.6\times10^{-9}$ for order 1. Against the shuffled data, none
+does. With about 90 games per player, most transition counts are small, so the $\chi^2$ approximation fails. Even
+with a correct null, the test has little power, because it fits up to 288,344 extra parameters to find one small
+effect shared by everyone.
+
+\begin{table}[!h]
+  \caption{Markov(k) vs. Bernoulli likelihood-ratio tests, summed over 41,192 players.}
+  \label{tab:markov}
+  \centering
+  \begin{tabular}{rrrrr}
+    \toprule
+    Order $k$ & $\Lambda_k$ & df & $\chi^2$ $p$ & Permutation $p$ \\
+    \midrule
+    1 & 42,913 & 41,192 & $1.6\times 10^{-9}$ & 0.40 \\
+    2 & 131,905 & 123,576 & $10^{-60}$ & 0.69 \\
+    3 & 320,858 & 288,344 & $\approx 0$ & 0.43 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Is It Tilt?}
+
+If losses carry over through a short-lived mood, the effect should fade with time, while slow changes in skill
+would not fade. For the 70\% of games with timestamps, we split the effect by the time between the start of the
+lost game and the start of the next one (Figure 2). The effect is $-1.76$ pp when the next game starts within 35
+minutes, about $-1$ pp within an hour, and gone after 8 hours. Fitting an exponential decay gives a half-life of
+about 47 minutes. After more than a day, the next game is even slightly better after a loss ($+0.8$ pp), possibly
+because the player's lower rating brings easier opponents. Players also make this worse for themselves:
+54.6\% start the next game within 45 minutes after a loss, compared with 51.0\% after a win. Controlling for how
+many games into a session the player is and the hour of day leaves the effect unchanged ($-1.22$ vs. $-1.21$ pp),
+so fatigue does not explain it.
+
+\subsection{Other Checks}
+
+\paragraph{Matchmaking.} After a loss, a player's rating drops and their next opponents are slightly easier, which
+should hide some of the effect. We checked this within matches, where both teams face the same matchmaking. In
+266,716 complete matches, each extra player coming off a loss lowered their team's win probability by 0.84 pp
+(SE 0.06), close to our main estimate.
+
+\paragraph{Win streaks.} Looking at the last three games, three wins raise the next game by 1.03 pp and three
+losses lower it by 0.99 pp, so wins help about as much as losses hurt.
+
+\paragraph{Robustness.} The effect is negative in every role, from $-0.64$ pp (top) to $-1.10$ pp (jungle). It
+stays between $-0.99$ and $-1.02$ pp when we change the minimum number of games from 6 to 50. In a simulation
+with a known effect, the test had 80\% power at about 0.14 pp, so a 1 pp effect is easy to detect.
+
+\section{Discussion}
+
+\subsection{Evidence for Tilt}
+
+A loss lowers the next game's win probability by about 1 pp and KDA by about 0.02 SD. The effect is short-lived,
+fades within a few hours, and is not explained by matchmaking or fatigue, which fits a short-term mood better than
+a change in skill. It is also small: 1 pp is minor next to the 7.5 pp spread in skill between players, and wins
+seem to help about as much as losses hurt.
+
+\subsection{Lessons on Inference}
+
+The naive analyses fail in both directions. Pooling players overstates tilt because of skill differences, the
+fixed-effects regression without correction says losing streaks help, and the $\chi^2$ test rejects independence
+only because its approximation breaks down. Shuffling each player's games fixes all three, because it produces the
+null distribution for exactly these players and history lengths. A single pooled test also finds what the
+per-player Markov test cannot.
+
+\subsection{Limitations}
+
+DraftRec has no matchmaking ratings, so the within-match check only partly removes matchmaking. Some games are
+missing from the histories, which makes some ``consecutive'' games not truly consecutive and likely biases our
+estimate toward zero. Finally, we cannot rule out other short-term causes, such as connection problems.
+
+\section{Conclusion}
+
+Losing streaks in high-elo League of Legends are not fully explained by independent games: a loss lowers the next
+game's win probability by about 1 pp, but only once each player is compared to themselves and the estimate is
+checked against shuffled data. The effect fades within hours, so a short break after a loss removes most of it.
+
+\newpage
+\begin{thebibliography}{9}
+
+\bibitem{lee2022draftrec}
+Lee, H., Hwang, D., Kim, H., Lee, B., \& Choo, J. (2022).
+DraftRec: Personalized Draft Recommendation for Winning in Multi-Player Online Battle Arena Games.
+\textit{Proceedings of the ACM Web Conference (WWW)}.
+
+\bibitem{gilovich1985hot}
+Gilovich, T., Vallone, R., \& Tversky, A. (1985).
+The Hot Hand in Basketball: On the Misperception of Random Sequences.
+\textit{Cognitive Psychology}, 17(3), 295--314.
+
+\bibitem{miller2018surprised}
+Miller, J. B., \& Sanjurjo, A. (2018).
+Surprised by the Hot Hand Fallacy? A Truth in the Law of Small Numbers.
+\textit{Econometrica}, 86(6), 2019--2047.
+
+\bibitem{nickell1981biases}
+Nickell, S. (1981).
+Biases in Dynamic Models with Fixed Effects.
+\textit{Econometrica}, 49(6), 1417--1426.
+
+\end{thebibliography}
+
+\end{document}

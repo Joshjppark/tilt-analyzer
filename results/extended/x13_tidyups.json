@@ -1,0 +1,54 @@
+{
+  "headline_large_B": {
+    "win_after_loss": {
+      "observed": 0.0016047029910647313,
+      "null_mean": 0.011699933266043166,
+      "null_sd": 0.0005147759070137819,
+      "bias_corrected": -0.010095230274978434,
+      "z": -19.61092222349901,
+      "p_perm": 0.0001999600079984003
+    },
+    "kda_after_loss": {
+      "observed": -0.010022048515055308,
+      "null_mean": 0.012512527576966118,
+      "null_sd": 0.001022755571368641,
+      "bias_corrected": -0.022534576092021426,
+      "z": -22.033198080618508,
+      "p_perm": 0.0001999600079984003
+    },
+    "B": 5000
+  },
+  "order3_nulls": {
+    "lrt_markov1": {
+      "observed": 42913.221525264904,
+      "shuffle_null_mean": 42840.283178582846,
+      "m0_null_mean": 43001.42782869637,
+      "shuffle_null_sd": 309.6889831428232,
+      "m0_null_sd": 272.6935922328528
+    },
+    "lrt_markov2": {
+      "observed": 131904.5845503565,
+      "shuffle_null_mean": 132159.91962868106,
+      "m0_null_mean": 131825.9609368114,
+      "shuffle_null_sd": 523.1626026002764,
+      "m0_null_sd": 532.5362271661552
+    },
+    "lrt_markov3": {
+      "observed": 320857.7419183599,
+      "shuffle_null_mean": 320725.70152552077,
+      "m0_null_mean": 317451.09318811184,
+      "shuffle_null_sd": 828.6753799822374,
+      "m0_null_sd": 775.5235267385116
+    }
+  },
+  "lrt3_expectation_by_p_n90": {
+    "0.3": 7.59093480083943,
+    "0.4": 7.569357223276107,
+    "0.5": 7.417931648088285,
+    "0.6": 7.672195915589881,
+    "0.7": 7.626880867640677
+  },
+  "player_rate_sd_observed": 0.0789060804207649,
+  "player_rate_sd_m0_redraw": 0.10488847044110847,
+  "note": "Order-3 oddity: the parametric M0 null redraws each player's win count around p_hat, so simulated rates are more spread out than observed ones (two layers of binomial noise). The expected Markov(3) LRT depends on the win rate (lrt3_expectation_by_p_n90), so the M0 null is centred differently from the exact reshuffle null, which conditions on each player's actual win count."
+}

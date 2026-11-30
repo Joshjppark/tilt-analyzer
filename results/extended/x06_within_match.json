@@ -1,0 +1,112 @@
+{
+  "n_complete_matches": 279893,
+  "blue_win_rate": 0.5040533346671764,
+  "separate_by_lag": {
+    "lag1": {
+      "n": 266716,
+      "beta_per_player": -0.008443128251453548,
+      "se": 0.0005823059047684179,
+      "beta_no_skill_control": -0.009818681972440962,
+      "se_no_skill_control": 0.0005796247102763423,
+      "skill_coef": 0.04192328989196891
+    },
+    "lag2": {
+      "n": 253353,
+      "beta_per_player": -0.006034236168281167,
+      "se": 0.0006108796193067438,
+      "beta_no_skill_control": -0.007496114408448566,
+      "se_no_skill_control": 0.0006079685280491456,
+      "skill_coef": 0.04344724345643713
+    },
+    "lag3": {
+      "n": 240262,
+      "beta_per_player": -0.003637399229901356,
+      "se": 0.0006343445669487362,
+      "beta_no_skill_control": -0.0051339383430881215,
+      "se_no_skill_control": 0.0006315416354764346,
+      "skill_coef": 0.04455901646304501
+    },
+    "lag5": {
+      "n": 214923,
+      "beta_per_player": -0.0034195936643516933,
+      "se": 0.0006760720652195276,
+      "beta_no_skill_control": -0.00482716059178148,
+      "se_no_skill_control": 0.0006734610223673311,
+      "skill_coef": 0.044404812237282244
+    },
+    "lag10": {
+      "n": 160719,
+      "beta_per_player": -0.001737523155081228,
+      "se": 0.0007892447767290111,
+      "beta_no_skill_control": -0.003010818484157204,
+      "se_no_skill_control": 0.0007864599553968311,
+      "skill_coef": 0.04308020325735106
+    },
+    "lag20": {
+      "n": 88788,
+      "beta_per_player": -0.0028188137388711087,
+      "se": 0.0010639972994049122,
+      "beta_no_skill_control": -0.0039787546601879106,
+      "se_no_skill_control": 0.0010604914879227586,
+      "skill_coef": 0.04223087981645974
+    }
+  },
+  "joint_lags_1_2_3_5_10": {
+    "n": 160719,
+    "beta": {
+      "lag1": -0.008300646618406559,
+      "lag2": -0.006589400307357754,
+      "lag3": -0.0037256598205656177,
+      "lag5": -0.0034144583686920543,
+      "lag10": -0.0019146964484110258,
+      "skill": 0.03619756661979325
+    },
+    "se": {
+      "lag1": 0.0007508217908161319,
+      "lag2": 0.0007658451647098845,
+      "lag3": 0.0007751741673410479,
+      "lag5": 0.0007811868821295491,
+      "lag10": 0.0007886833467408583,
+      "skill": 0.0025098079654965137
+    },
+    "lag1_minus_lag10": -0.006385950169995533,
+    "lag1_minus_lag10_se": 0.0010850675984956162
+  },
+  "lag1_blue_vs_red_counts": {
+    "blue_count": -0.008472381482133303,
+    "blue_se": 0.0008280996245167041,
+    "red_count": 0.008413975481012484,
+    "red_se": 0.0008265456639699128
+  },
+  "raw_blue_win_by_diff_lag1": {
+    "-3": {
+      "n": 16890,
+      "blue_win": 0.536826524570752
+    },
+    "-2": {
+      "n": 31787,
+      "blue_win": 0.5244596847767955
+    },
+    "-1": {
+      "n": 52646,
+      "blue_win": 0.5120237055046917
+    },
+    "0": {
+      "n": 61919,
+      "blue_win": 0.5025597958623362
+    },
+    "1": {
+      "n": 53136,
+      "blue_win": 0.4958032219211081
+    },
+    "2": {
+      "n": 32404,
+      "blue_win": 0.48941488705098135
+    },
+    "3": {
+      "n": 17934,
+      "blue_win": 0.4647039143526263
+    }
+  },
+  "note": "One row per complete 5v5 match: blue_win ~ (# blue players who lost their previous game - # red) + (sum of blue skill logits - red). Skill = player's win rate excluding the current game (shrunk). beta_per_player = change in a team's win probability per extra player coming off a loss. Lag-k rows are placebos: a game k games ago should matter less if the effect is short-lived; lag 10-20 estimates residual skill confounding. HC1 SEs (players appear in many matches)."
+}

@@ -1,0 +1,59 @@
+{
+  "lrt": {
+    "observed": 0.0,
+    "null_mean": 2.7939677238464355e-09,
+    "null_sd": 4.476499419197651e-09,
+    "bias_corrected": -2.7939677238464355e-09,
+    "z": -0.6241412010162205,
+    "p_perm": 1.0
+  },
+  "p_enter_tilt": {
+    "observed": 0.011738098586831067,
+    "null_mean": 0.06598875135210693,
+    "null_sd": 0.20860748788235436,
+    "bias_corrected": -0.05425065276527586,
+    "z": -0.2600609082444389,
+    "p_perm": 0.6774193548387096
+  },
+  "p_leave_tilt": {
+    "observed": 0.49182434113021334,
+    "null_mean": 0.4973373252051421,
+    "null_sd": 0.1728278289426682,
+    "bias_corrected": -0.005512984074928784,
+    "z": -0.031898705831441033,
+    "p_perm": 0.6774193548387096
+  },
+  "persistence": {
+    "observed": 0.4964375602829556,
+    "null_mean": 0.43667392344275097,
+    "null_sd": 0.15650274536302178,
+    "bias_corrected": 0.05976363684020464,
+    "z": 0.38186957488558854,
+    "p_perm": 0.7419354838709677
+  },
+  "tilt_win_drop": {
+    "observed": 2.4949403686355315e-09,
+    "null_mean": 0.00013698929611634318,
+    "null_sd": 0.0005286219001351095,
+    "bias_corrected": -0.00013698680117597454,
+    "z": -0.25913947405690596,
+    "p_perm": 0.5806451612903226
+  },
+  "share_time_tilted": {
+    "observed": 0.023310115411758658,
+    "null_mean": 0.08205138892553962,
+    "null_sd": 0.2275704673418982,
+    "bias_corrected": -0.05874127351378096,
+    "z": -0.2581234472113159,
+    "p_perm": 0.6774193548387096
+  },
+  "mean_tilt_spell_games": {
+    "observed": 2.033246255567583,
+    "null_mean": 2.826756695112507,
+    "null_sd": 3.512265373706723,
+    "bias_corrected": -0.793510439544924,
+    "z": -0.2259255366878729,
+    "p_perm": 0.6774193548387096
+  },
+  "note": "Two hidden states per player (normal / tilted) with shared switching probabilities; tilted-state win probability is lower by tilt_win_drop, normal-state rate set so the stationary mean equals the player's win rate. LRT vs independent games, calibrated by within-player reshuffles (chi2 does not apply)."
+}

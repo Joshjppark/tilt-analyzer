@@ -1,0 +1,66 @@
+{
+  "min6_burn5": {
+    "n_players": 58470,
+    "n_outcomes": 3840739,
+    "win_after_loss_bc": -0.010233994251303807,
+    "win_after_loss_z": -21.10782271077387,
+    "kda_after_loss_bc": -0.02309902409493725,
+    "kda_after_loss_z": -22.04784338071638,
+    "null_mean_win": 0.014209529652120976
+  },
+  "min10_burn5": {
+    "n_players": 54125,
+    "n_outcomes": 3829690,
+    "win_after_loss_bc": -0.010218235835487411,
+    "win_after_loss_z": -19.701126031134645,
+    "kda_after_loss_bc": -0.023129626807358604,
+    "kda_after_loss_z": -23.551671477607105,
+    "null_mean_win": 0.013697477453709613
+  },
+  "min20_burn5": {
+    "n_players": 44319,
+    "n_outcomes": 3738441,
+    "win_after_loss_bc": -0.01009495788801182,
+    "win_after_loss_z": -18.79913032586961,
+    "kda_after_loss_bc": -0.022490112800348704,
+    "kda_after_loss_z": -21.073919707302313,
+    "null_mean_win": 0.011699660879076552
+  },
+  "min50_burn5": {
+    "n_players": 26343,
+    "n_outcomes": 3240850,
+    "win_after_loss_bc": -0.009948386296170968,
+    "win_after_loss_z": -18.786642991456688,
+    "kda_after_loss_bc": -0.02235859389753298,
+    "kda_after_loss_z": -20.532968243727428,
+    "null_mean_win": 0.008109683339126171
+  },
+  "min20_burn1": {
+    "n_players": 44319,
+    "n_outcomes": 3915717,
+    "win_after_loss_bc": -0.010056879121707694,
+    "win_after_loss_z": -19.418795053558288,
+    "kda_after_loss_bc": -0.02254967846686921,
+    "kda_after_loss_z": -21.745910763396292,
+    "null_mean_win": 0.011187538037709362
+  },
+  "min20_burn3": {
+    "n_players": 44319,
+    "n_outcomes": 3827079,
+    "win_after_loss_bc": -0.010131271294278913,
+    "win_after_loss_z": -19.296771944371176,
+    "kda_after_loss_bc": -0.022614479097902783,
+    "kda_after_loss_z": -21.732717018030268,
+    "null_mean_win": 0.011430735712089034
+  },
+  "min20_burn10": {
+    "n_players": 44319,
+    "n_outcomes": 3516846,
+    "win_after_loss_bc": -0.009985765367166262,
+    "win_after_loss_z": -18.178705565454734,
+    "kda_after_loss_bc": -0.02241302126915374,
+    "kda_after_loss_z": -20.08173358318024,
+    "null_mean_win": 0.012380457490166561
+  },
+  "note": "Main estimate (bias-corrected by full within-player reshuffles) across minimum-history and burn-in choices. min6 = every player with at least one analysable outcome."
+}

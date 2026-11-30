@@ -1,0 +1,54 @@
+prepare: 4146414 rows, 62466 players, 4s
+x04 (B=500) ...
+    st_hist3 perm B=500: 123s
+x04 done: 123s
+x06 (B=0) ...
+x06 done: 2s
+x01 (B=200) ...
+    st_clogit perm B=200: 88s
+x01 done: 90s
+x02 (B=200) ...
+    st_hetero perm B=200: 58s
+x02 done: 59s
+x03 (B=30) ...
+x03 done: 43s
+x05 (B=200) ...
+    st_decay perm B=200: 112s
+    st_decay boot B=100: 89s
+x05 done: 205s
+x05b (B=200) ...
+    st_headline perm B=200: 66s
+    min_games=6 burn=5: {'n_players': 58470, 'n_outcomes': 3840739, 'win_after_loss_bc': -0.010233994251303807, 'win_after_loss_z': -21.10782271077387, 'kda_after_loss_bc': -0.02309902409493725, 'kda_after_loss_z': -22.04784338071638, 'null_mean_win': 0.014209529652120976}
+    st_headline perm B=200: 61s
+    min_games=10 burn=5: {'n_players': 54125, 'n_outcomes': 3829690, 'win_after_loss_bc': -0.010218235835487411, 'win_after_loss_z': -19.701126031134645, 'kda_after_loss_bc': -0.023129626807358604, 'kda_after_loss_z': -23.551671477607105, 'null_mean_win': 0.013697477453709613}
+    st_headline perm B=200: 60s
+    min_games=20 burn=5: {'n_players': 44319, 'n_outcomes': 3738441, 'win_after_loss_bc': -0.01009495788801182, 'win_after_loss_z': -18.79913032586961, 'kda_after_loss_bc': -0.022490112800348704, 'kda_after_loss_z': -21.073919707302313, 'null_mean_win': 0.011699660879076552}
+    st_headline perm B=200: 50s
+    min_games=50 burn=5: {'n_players': 26343, 'n_outcomes': 3240850, 'win_after_loss_bc': -0.009948386296170968, 'win_after_loss_z': -18.786642991456688, 'kda_after_loss_bc': -0.02235859389753298, 'kda_after_loss_z': -20.532968243727428, 'null_mean_win': 0.008109683339126171}
+    st_headline perm B=200: 60s
+    min_games=20 burn=1: {'n_players': 44319, 'n_outcomes': 3915717, 'win_after_loss_bc': -0.010056879121707694, 'win_after_loss_z': -19.418795053558288, 'kda_after_loss_bc': -0.02254967846686921, 'kda_after_loss_z': -21.745910763396292, 'null_mean_win': 0.011187538037709362}
+    st_headline perm B=200: 62s
+    min_games=20 burn=3: {'n_players': 44319, 'n_outcomes': 3827079, 'win_after_loss_bc': -0.010131271294278913, 'win_after_loss_z': -19.296771944371176, 'kda_after_loss_bc': -0.022614479097902783, 'kda_after_loss_z': -21.732717018030268, 'null_mean_win': 0.011430735712089034}
+    st_headline perm B=200: 64s
+    min_games=20 burn=10: {'n_players': 44319, 'n_outcomes': 3516846, 'win_after_loss_bc': -0.009985765367166262, 'win_after_loss_z': -18.178705565454734, 'kda_after_loss_bc': -0.02241302126915374, 'kda_after_loss_z': -20.08173358318024, 'null_mean_win': 0.012380457490166561}
+x05b done: 430s
+x07 (B=200) ...
+    st_session perm B=200: 172s
+x07 done: 174s
+x08 (B=200) ...
+    st_severity perm B=200: 101s
+x08 done: 103s
+x09 (B=0) ...
+x09 done: 1s
+x10 (B=0) ...
+x10 done: 16s
+x11 (B=200) ...
+    st_effort perm B=200: 146s
+x11 done: 148s
+x13 (B=5000) ...
+    st_headline perm B=5000: 1172s
+x13 done: 1174s
+x12 (B=30) ...
+    HMM observed fit: 8s
+    st_hmm perm B=30: 68s
+x12 done: 76s

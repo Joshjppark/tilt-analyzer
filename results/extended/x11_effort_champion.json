@@ -1,0 +1,132 @@
+{
+  "wards_placed_rz_after_loss_ctrl_win": {
+    "observed": -0.023387241480218757,
+    "null_mean": 1.888970768626856e-05,
+    "null_sd": 0.0009466803296402737,
+    "bias_corrected": -0.023406131187905025,
+    "z": -24.724429625361555,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "ctrl_wards_rz_after_loss_ctrl_win": {
+    "observed": -0.03775765744688214,
+    "null_mean": 3.0302319237392315e-05,
+    "null_sd": 0.0008912235777681364,
+    "bias_corrected": -0.03778795976611953,
+    "z": -42.400089841373756,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "vision_rz_after_loss_ctrl_win": {
+    "observed": -0.031231797158649002,
+    "null_mean": -4.814785739040302e-05,
+    "null_sd": 0.0008902063085970968,
+    "bias_corrected": -0.0311836493012586,
+    "z": -35.02968806231205,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "wards_killed_rz_after_loss_ctrl_win": {
+    "observed": -0.022825451424808713,
+    "null_mean": -4.505353779737089e-05,
+    "null_sd": 0.0009986206792643925,
+    "bias_corrected": -0.02278039788701134,
+    "z": -22.811862762337263,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "cs_rz_after_loss_ctrl_win": {
+    "observed": -0.008023091082554876,
+    "null_mean": 1.7795025131777906e-05,
+    "null_sd": 0.001012502294550736,
+    "bias_corrected": -0.008040886107686654,
+    "z": -7.941597911394885,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "gold_rz_after_loss_ctrl_win": {
+    "observed": -0.0028279258647554715,
+    "null_mean": -0.0001368998075882188,
+    "null_sd": 0.0007882837104066094,
+    "bias_corrected": -0.0026910260571672527,
+    "z": -3.413778594738661,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "dmg_champ_rz_after_loss_ctrl_win": {
+    "observed": -0.0022730321715774375,
+    "null_mean": -7.267094001052921e-05,
+    "null_sd": 0.000919738670337995,
+    "bias_corrected": -0.0022003612315669085,
+    "z": -2.392376554916732,
+    "p_perm": 0.014925373134328358,
+    "q_bh": 0.016282225237449117,
+    "reject_bh_0.05": true
+  },
+  "dmg_obj_rz_after_loss_ctrl_win": {
+    "observed": -0.00980028362154411,
+    "null_mean": -8.682616148600875e-05,
+    "null_sd": 0.0008807070425581532,
+    "bias_corrected": -0.009713457460058101,
+    "z": -11.029158381479299,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "dmg_taken_rz_after_loss_ctrl_win": {
+    "observed": -0.006974788838892177,
+    "null_mean": -7.297165370197697e-05,
+    "null_sd": 0.0009550452722969151,
+    "bias_corrected": -0.0069018171851902,
+    "z": -7.22669111652802,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "main_champ_after_loss": {
+    "observed": -0.019919231233842576,
+    "null_mean": 0.0006164279164569446,
+    "null_sd": 0.0004225955329094035,
+    "bias_corrected": -0.02053565915029952,
+    "z": -48.59412263286271,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "new_champ_after_loss": {
+    "observed": 0.020050688635600562,
+    "null_mean": -0.0005338575673416708,
+    "null_sd": 0.00030235790741272006,
+    "bias_corrected": 0.020584546202942235,
+    "z": 68.08006570453018,
+    "p_perm": 0.004975124378109453,
+    "q_bh": 0.0059701492537313425,
+    "reject_bh_0.05": true
+  },
+  "win_after_loss_on_other_champ": {
+    "observed": 0.00170053922369816,
+    "null_mean": 0.011471565541547326,
+    "null_sd": 0.0006936784711693324,
+    "bias_corrected": -0.009771026317849166,
+    "z": -14.085814572532671,
+    "p_perm": 0.004975124378109453
+  },
+  "win_after_loss_extra_if_main_champ": {
+    "observed": 0.002933896035480983,
+    "null_mean": 0.0005834732058676281,
+    "null_sd": 0.0010880645712115099,
+    "bias_corrected": 0.0023504228296133546,
+    "z": 2.160186896809136,
+    "p_perm": 0.04477611940298507,
+    "q_bh": 0.04477611940298507,
+    "reject_bh_0.05": true
+  },
+  "share_games_on_main_champ": 0.39297851698074143,
+  "note": "Effort outcomes are role-normalized z-scores; coefficient = after a loss vs after a win, holding the current game's result fixed (so 'loses again' is not counted as 'tries less'). Champion choice: share of games on the player's most-played champion / on a champion never played before. The main-champion interaction is descriptive: players choose the champion, so it is not randomized."
+}

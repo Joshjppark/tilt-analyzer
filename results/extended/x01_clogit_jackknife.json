@@ -1,0 +1,44 @@
+{
+  "clogit_burn5": {
+    "observed": 0.0064346856873880014,
+    "null_mean": 0.04691409147142062,
+    "null_sd": 0.0021732766684112743,
+    "bias_corrected": -0.04047940578403262,
+    "z": -18.625979090653097,
+    "p_perm": 0.004975124378109453
+  },
+  "clogit_full": {
+    "observed": 0.004533903982137368,
+    "null_mean": 0.044880332594815074,
+    "null_sd": 0.0021139529847008162,
+    "bias_corrected": -0.040346428612677704,
+    "z": -19.085773858110596,
+    "p_perm": 0.004975124378109453
+  },
+  "fe_full": {
+    "observed": 0.001130658916001668,
+    "null_mean": 0.011189522693719778,
+    "null_sd": 0.0005268642517963421,
+    "bias_corrected": -0.01005886377771811,
+    "z": -19.09194587300703,
+    "p_perm": 0.004975124378109453
+  },
+  "clogit_jackknife": {
+    "observed": -0.047667533473084084,
+    "null_mean": -8.57911266846819e-05,
+    "null_sd": 0.0021837535731937608,
+    "bias_corrected": -0.0475817423463994,
+    "z": -21.7889705736397,
+    "p_perm": 0.004975124378109453
+  },
+  "fe_jackknife": {
+    "observed": -0.011877567206432215,
+    "null_mean": -3.6441778150898256e-05,
+    "null_sd": 0.0005440143721720571,
+    "bias_corrected": -0.011841125428281318,
+    "z": -21.76619963366756,
+    "p_perm": 0.004975124378109453
+  },
+  "clogit_burn5_se_robust": 0.002109667297263617,
+  "note": "clogit_* are log-odds ratios (after loss vs after win); multiply by ~0.25 for probability. Jackknife = split-panel (Dhaene & Jochmans 2015): 2*full - mean(first-half, second-half). fe_* are linear-probability coefficients. Full/jackknife use rows with >= 1 earlier game."
+}

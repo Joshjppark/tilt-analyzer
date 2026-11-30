@@ -1,0 +1,132 @@
+{
+  "mean_delta": {
+    "observed": 0.0005681660653707647,
+    "null_mean": 0.010504646731955143,
+    "null_sd": 0.000523454005381159,
+    "bias_corrected": -0.009936480666584379,
+    "z": -18.98252867384025,
+    "p_perm": 0.004975124378109453
+  },
+  "var_delta": {
+    "observed": 0.010746734071958863,
+    "null_mean": 0.010572419413954336,
+    "null_sd": 7.675895242591774e-05,
+    "bias_corrected": 0.00017431465800452767,
+    "z": 2.270935864748333,
+    "p_perm": 0.03482587064676617
+  },
+  "mean_sampling_var": {
+    "observed": 0.010314762671631289,
+    "null_mean": 0.010293112853181822,
+    "null_sd": 4.070795219896898e-06,
+    "bias_corrected": 2.1649818449466507e-05,
+    "z": 5.318326587308618,
+    "p_perm": 0.004975124378109453
+  },
+  "excess_var": {
+    "observed": 0.00043197140032757465,
+    "null_mean": 0.0002793065607725116,
+    "null_sd": 7.814566972537125e-05,
+    "bias_corrected": 0.00015266483955506306,
+    "z": 1.9535930793296146,
+    "p_perm": 0.03980099502487562
+  },
+  "corr_delta_skill": {
+    "observed": -0.01942583677208884,
+    "null_mean": -0.004615761556826102,
+    "null_sd": 0.005155674701683169,
+    "bias_corrected": -0.014810075215262737,
+    "z": -2.872577513555637,
+    "p_perm": 0.009950248756218905
+  },
+  "corr_delta_logn": {
+    "observed": -0.05198218662665473,
+    "null_mean": -0.07605684214334275,
+    "null_sd": 0.00504789225998121,
+    "bias_corrected": 0.024074655516688026,
+    "z": 4.76924907996702,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_skill_low": {
+    "observed": 0.003724241410577797,
+    "null_mean": 0.0133116549076844,
+    "null_sd": 0.0009502150251193871,
+    "bias_corrected": -0.009587413497106604,
+    "z": -10.089730475375319,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_skill_mid": {
+    "observed": -0.0012672613755633298,
+    "null_mean": 0.007913557546759646,
+    "null_sd": 0.0007440593293131238,
+    "bias_corrected": -0.009180818922322975,
+    "z": -12.338826435787347,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_skill_high": {
+    "observed": 0.0006014255237706982,
+    "null_mean": 0.012024922457639042,
+    "null_sd": 0.0010326256216008317,
+    "bias_corrected": -0.011423496933868344,
+    "z": -11.062573593863597,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_role0": {
+    "observed": 0.002081280228012995,
+    "null_mean": 0.01060249618358527,
+    "null_sd": 0.0011779360263023614,
+    "bias_corrected": -0.008521215955572274,
+    "z": -7.234022701827938,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_role1": {
+    "observed": 0.0013070160599922456,
+    "null_mean": 0.010823377071826528,
+    "null_sd": 0.0013220011650969343,
+    "bias_corrected": -0.009516361011834283,
+    "z": -7.19845130479632,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_role2": {
+    "observed": -0.0020083554530934003,
+    "null_mean": 0.010270891838458385,
+    "null_sd": 0.0011028262734787103,
+    "bias_corrected": -0.012279247291551786,
+    "z": -11.134344172648905,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_role3": {
+    "observed": -5.5380887232326265e-05,
+    "null_mean": 0.010563106024460795,
+    "null_sd": 0.0011286568929310065,
+    "bias_corrected": -0.010618486911693122,
+    "z": -9.408073417350066,
+    "p_perm": 0.004975124378109453
+  },
+  "mean_delta_role4": {
+    "observed": 0.0018452314699479526,
+    "null_mean": 0.010330338129610433,
+    "null_sd": 0.0011609782415636569,
+    "bias_corrected": -0.00848510665966248,
+    "z": -7.308583706301302,
+    "p_perm": 0.004975124378109453
+  },
+  "n_players": {
+    "observed": 40636.0,
+    "null_mean": 40571.995,
+    "null_sd": 18.71862467030467,
+    "bias_corrected": 64.00499999999738,
+    "z": 3.419321725144437,
+    "p_perm": 0.004975124378109453
+  },
+  "tau_sd_of_true_tilt": 0.012355761391151217,
+  "share_players_negative_delta_if_normal": 0.7893587314666386,
+  "role_codes": {
+    "0": "DUO_CARRY",
+    "1": "DUO_SUPPORT",
+    "2": "JUNGLE",
+    "3": "MIDDLE",
+    "4": "TOP"
+  },
+  "note": "delta_i = P(win | prev loss) - P(win | prev win) per player (players with >= 10 games after each). excess_var = weighted variance of delta_i minus mean sampling variance; bias-corrected excess estimates tau^2, the variance of players' true tilt. Correlations are bias-corrected by the null."
+}

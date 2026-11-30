@@ -1,0 +1,17 @@
+{
+  "win_after_loss": {
+    "beta_raw": 0.001604702991064731,
+    "se_player": 0.0005260917200670512,
+    "se_match": 0.0005365064141152031,
+    "se_hc": 0.0005173002133465082,
+    "se_twoway_player_match": 0.0005449881829741996
+  },
+  "kda_after_loss": {
+    "beta_raw": -0.010022048515055308,
+    "se_player": 0.0010412929173160565,
+    "se_match": 0.001038227496617102,
+    "se_hc": 0.001020840869384125,
+    "se_twoway_player_match": 0.001058343608559839
+  },
+  "note": "Cameron-Gelbach-Miller two-way clustering by player and match (rows without a match id are their own cluster). Raw (not bias-corrected) FE estimates; SEs are what matter here."
+}
