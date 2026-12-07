@@ -9,6 +9,7 @@ We study this on the [DraftRec](https://github.com/dojeon-ai/DraftRec) dataset: 
 | Path | Contents |
 | --- | --- |
 | `eda.ipynb` | All analysis code and results (the code submission) |
+| `core/` | Shared functions the notebook imports: data loading and history features (`data.py`), test statistics and model fits (`stats.py`) |
 | `EXPERIMENTS.md` | Experiment log: data processing, methods, full result tables |
 | `script/download_data.py` | Downloads the DraftRec data into `data/` |
 | `figures/` | Figures saved by the notebook |
